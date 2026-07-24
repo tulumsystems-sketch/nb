@@ -2,57 +2,133 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 
+const placeholder = "/images/jonathan-borba-5rQG1mib90I-unsplash-removebg-preview.png";
+const image1 = "/images/1.png";
+const image2 = "/images/2.png";
+const image3 = "/images/3.png";
+const image4 = "/images/4.png";
+const image5 = "/images/5.png";
+const image6 = "/images/6.png";
+const image7 = "/images/7.png";
+const image8 = "/images/8.png";
+const image9 = "/images/9.png";
+
 const scenes = [
   {
-    id: "welcome",
-    tag: "NB Productora",
-    title: "Fausto & Paula",
-    desc: "Creamos eventos que trascienden. Elevando cada detalle a una experiencia de autor en San Juan.",
-    image: "/images/jonathan-borba-5rQG1mib90I-unsplash-removebg-preview.png",
+    id: "bienvenida",
+    section: "productora",
+    tag: "Fausto & Paula",
+    title: "Fausto <span class='italic'>&</span> Paula",
+    desc: "Dos miradas, una misma forma de crear. Combinamos sensibilidad y experiencia para convertir cada idea en un evento con identidad propia.",
+    image: image1,
+    alt: "Fausto y Paula, fundadores de NB Productora",
+    subject: "Fausto & Paula",
     pos: "pos-left"
   },
   {
-    id: "hero",
-    tag: "Nuestra Esencia",
-    title: "Tu Evento,<br/><span class='italic'>Nuestra Pasión</span>",
-    desc: "Transformamos tus ideas en realidades inolvidables con profesionalismo, calidez y un enfoque único.",
-    image: "/images/jonathan-borba-5rQG1mib90I-unsplash-removebg-preview.png",
+    id: "esencia",
+    section: "productora",
+    tag: "Nuestra esencia",
+    title: "Tu evento,<br/><span class='italic'>nuestra pasión</span>",
+    desc: "Mientras ustedes imaginan, nosotros encontramos el camino. Escuchamos, interpretamos y diseñamos cada celebración con intención, calidez y criterio.",
+    image: image2,
+    alt: "Equipo de NB Productora",
+    subject: "Dirección creativa",
     pos: "pos-right"
   },
   {
     id: "sociales",
-    tag: "Sociales",
-    title: "Celebraciones<br/><span class='italic'>Únicas</span>",
-    desc: "Bodas, fiestas de 15, aniversarios y momentos que merecen ser celebrados a lo grande.",
-    image: "/images/jonathan-borba-5rQG1mib90I-unsplash-removebg-preview.png",
+    section: "productora",
+    tag: "Eventos sociales",
+    title: "Celebraciones<br/><span class='italic'>muy de ustedes</span>",
+    desc: "Los escuchamos, tomamos nota y convertimos su historia en una celebración propia. Bodas, cumpleaños y encuentros pensados desde cero.",
+    image: image3,
+    alt: "Producción de una celebración social",
+    subject: "Sociales",
     pos: "pos-left"
   },
   {
+    id: "bodas",
+    section: "productora",
+    tag: "Diseño y planificación",
+    title: "Cada idea<br/><span class='italic'>toma forma</span>",
+    desc: "Del primer boceto a la ambientación final: ordenamos cada decisión y diseñamos el ritmo de la celebración para que ustedes sólo tengan que disfrutar.",
+    image: image4,
+    alt: "Producción integral de una boda",
+    subject: "Planificación a medida",
+    pos: "pos-right"
+  },
+  {
     id: "corporativos",
-    tag: "Empresas",
-    title: "Eventos con<br/><span class='italic'>Propósito</span>",
-    desc: "Lanzamientos y convenciones integrales con la mejor tecnología y diseño del mercado.",
-    image: "/images/jonathan-borba-5rQG1mib90I-unsplash-removebg-preview.png",
+    section: "productora",
+    tag: "Empresas y marcas",
+    title: "Eventos con<br/><span class='italic'>propósito</span>",
+    desc: "Lanzamientos, convenciones y experiencias de marca donde estrategia, diseño y hospitalidad trabajan en una misma dirección.",
+    image: image5,
+    alt: "Evento corporativo producido por NB",
+    subject: "Experiencias de marca",
+    pos: "pos-left"
+  },
+  {
+    id: "produccion",
+    section: "productora",
+    tag: "Producción integral",
+    title: "Cada detalle<br/><span class='italic'>tiene un porqué</span>",
+    desc: "Concepto, técnica, proveedores y coordinación en un único equipo. Ustedes celebran; nosotros hacemos que todo suceda.",
+    image: image6,
+    alt: "Equipo coordinando la producción de un evento",
+    subject: "De la idea a la escena",
+    pos: "pos-right"
+  },
+  {
+    id: "chef",
+    section: "chef",
+    tag: "El Chef · Servicio NB",
+    title: "La cocina también<br/><span class='italic'>cuenta la historia</span>",
+    desc: "Una propuesta gastronómica con identidad propia, integrada al evento pero creada como un universo aparte.",
+    image: image7,
+    alt: "El chef de NB preparando una experiencia gastronómica",
+    subject: "El Chef",
+    pos: "pos-left"
+  },
+  {
+    id: "menu",
+    section: "chef",
+    tag: "Menús a medida",
+    title: "Cocina pensada<br/><span class='italic'>para el encuentro</span>",
+    desc: "El chef diseña cada menú según la celebración, la estación y sus invitados. Producto noble, técnica precisa y una propuesta hecha para compartir.",
+    image: image8,
+    alt: "Plato de cocina de autor para eventos",
+    subject: "Menús a medida",
     pos: "pos-right"
   },
   {
     id: "contacto",
-    tag: "Contacto",
-    title: "Hablemos de tu<br/><span class='italic'>Próximo Evento</span>",
-    desc: "El primer paso hacia tu evento soñado comienza acá. Escribinos para agendar una reunión.",
-    image: "/images/jonathan-borba-5rQG1mib90I-unsplash-removebg-preview.png",
-    pos: "pos-left"
+    section: "chef",
+    tag: "El próximo encuentro",
+    title: "Hagamos algo<br/><span class='italic'>inolvidable</span>",
+    desc: "Contanos qué imaginás. Nosotros empezamos a darle forma, intención y sabor.",
+    image: image9,
+    alt: "El equipo de NB listo para crear un nuevo evento",
+    subject: "San Juan · Argentina",
+    pos: "pos-left",
+    cta: true
   }
 ];
 ---
 
-<BaseLayout title="Fausto & Paula | NB Productora de Eventos">
+<BaseLayout
+  title="NB Productora | Eventos con identidad en San Juan"
+  description="Diseño y producción integral de eventos sociales, bodas y experiencias corporativas en San Juan, con una propuesta gastronómica de autor a cargo de El Chef."
+>
+  <a class="skip-link" href="#scene-0">Ir al contenido</a>
   <Navbar />
-  
-  <main class="master-container">
+
+  <main class="master-container" data-theme="productora">
     <div class="viewport-pin">
-      <!-- Background static elements -->
-      <div class="bg-elements">
+      <div class="bg-elements" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
         <div class="mountain-bg">
           <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M10 90L50 10L90 90" stroke="currentColor" stroke-width="0.15" />
@@ -60,374 +136,233 @@ const scenes = [
         </div>
       </div>
 
-      <!-- Scenes Layers -->
+      <div class="section-rail" aria-label="Secciones">
+        <button type="button" class="is-current" data-scene-nav="0" data-nav-section="productora"><span>01</span> Productora</button>
+        <i></i>
+        <button type="button" data-scene-nav="6" data-nav-section="chef"><span>02</span> El Chef</button>
+      </div>
+
       <div class="scenes-stack">
         {scenes.map((scene, index) => (
-          <section class={`scene-layer ${index === 0 ? 'is-active' : ''}`} id={`scene-${index}`} data-index={index}>
+          <section
+            class:list={["scene-layer", { "is-active": index === 0 }]}
+            id={`scene-${index}`}
+            data-index={index}
+            data-section={scene.section}
+            aria-hidden={index === 0 ? "false" : "true"}
+          >
             <div class="scene-inner">
-              
-              <!-- CENTRAL PRODUCERS PHOTO -->
               <div class="central-canvas">
+                <div class="photo-halo" aria-hidden="true"></div>
                 <div class="producer-photo-wrapper">
-                  <img src={scene.image} alt="Fausto & Paula" class="producer-img" />
+                  <img src={scene.image} alt={scene.alt} class="producer-img" loading={index === 0 ? "eager" : "lazy"} />
                 </div>
-                <div class="names-floating">Fausto & Paula</div>
+                <div class="names-floating"><span></span>{scene.subject}<span></span></div>
               </div>
 
-              <!-- PREMIUM TYPOGRAPHIC CONTENT (No white boxes) -->
               <div class={`content-wrapper ${scene.pos}`}>
                 <div class="text-content">
-                  <div class="bg-number">0{index + 1}</div>
-                  <span class="scene-tag">{scene.tag}</span>
-                  <h2 set:html={scene.title}></h2>
+                  <div class="bg-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</div>
+                  <span class="scene-tag"><b>{scene.section === 'chef' ? 'El Chef' : 'Productora'}</b> / {scene.tag}</span>
+                  <h1 set:html={scene.title}></h1>
                   <div class="brand-line"></div>
                   <p>{scene.desc}</p>
-                  {index === scenes.length - 1 ? (
-                    <a href="mailto:hola@nbproductora.com" class="btn-primary mt-4 inline-block">Enviar Mensaje</a>
+                  {scene.cta ? (
+                    <a href="https://wa.me/5492645898742?text=Hola%20NB%2C%20quiero%20consultar%20por%20un%20evento." target="_blank" rel="noopener noreferrer" class="btn-primary" aria-label="Contanos tu idea por WhatsApp">Contanos tu idea <span aria-hidden="true">↗</span></a>
                   ) : (
-                    <div class="scroll-indicator-minimal">
-                      <div class="mouse-icon"></div>
-                    </div>
+                    <button class="discover-next" type="button" data-next={index + 1}>Seguir descubriendo <span aria-hidden="true">↓</span></button>
                   )}
                 </div>
               </div>
-
             </div>
           </section>
         ))}
       </div>
 
-      <!-- Global Brand Markers -->
       <div class="global-markers">
         <div class="brand-id">SAN JUAN / ARGENTINA</div>
-        <div class="scene-counter">
-          <span id="current-step">01</span> / 05
-        </div>
+        <div class="progress-line" aria-hidden="true"><span id="progress-fill"></span></div>
+        <div class="scene-counter"><span id="current-step">01</span> / 09</div>
+      </div>
+
+      <div class="scene-arrows">
+        <button type="button" id="prev-scene" aria-label="Escena anterior">←</button>
+        <button type="button" id="next-scene" aria-label="Escena siguiente">→</button>
       </div>
     </div>
   </main>
 </BaseLayout>
 
 <style>
-  :global(body) {
-    overflow: hidden; /* Prevent native scroll completely */
-    margin: 0;
-    padding: 0;
-    width: 100vw;
-    height: 100vh;
-  }
-
-  .master-container {
-    width: 100vw;
-    height: 100vh;
-    background-color: var(--brand-cream);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .viewport-pin {
-    width: 100%;
-    height: 100%;
-    position: relative;
-  }
-
-  .bg-elements {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: var(--brand-deep-teal);
-    opacity: 0.03;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .mountain-bg {
-    width: 90vh;
-    height: 90vh;
-  }
-
-  .scenes-stack {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    z-index: 1;
-  }
-
-  .scene-layer {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    visibility: hidden;
-    pointer-events: none;
-  }
-
-  .scene-layer.is-active {
-    visibility: visible;
-    pointer-events: auto;
-  }
-
-  .scene-inner {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 0 5%;
-  }
-
-  /* CENTRAL CANVAS */
-  .central-canvas {
-    position: relative;
-    width: 35vw;
-    height: 85vh;
-    z-index: 5;
-    display: flex;
-    justify-content: center;
-    align-items: flex-end; /* Align to bottom visually */
-  }
-
-  .producer-photo-wrapper {
-    position: relative;
-    height: 90%;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-  }
-
-  .producer-img {
-    height: 100%;
-    width: auto;
-    object-fit: contain;
-    filter: drop-shadow(0px 15px 30px rgba(0, 59, 48, 0.15));
-  }
-
-  .names-floating {
-    position: absolute;
-    bottom: -1rem;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5em;
-    font-weight: 600;
-    color: var(--brand-deep-teal);
-    z-index: 10;
-  }
-
-  /* TYPOGRAPHIC CONTENT */
-  .content-wrapper {
-    position: absolute;
-    z-index: 10;
-    max-width: 420px;
-    top: 50%;
-    transform: translateY(-50%);
-  }
-
-  .pos-left { left: 8%; }
-  .pos-right { right: 8%; }
-
-  .text-content {
-    position: relative;
-    padding: 2rem 0; /* No background box, pure typography */
-  }
-
-  .bg-number {
-    position: absolute;
-    top: -4rem;
-    left: -2rem;
-    font-family: 'Playfair Display', serif;
-    font-size: 14rem;
-    line-height: 1;
-    color: var(--brand-deep-teal);
-    opacity: 0.04;
-    font-weight: 700;
-    z-index: -1;
-    pointer-events: none;
-    user-select: none;
-  }
-
-  .scene-tag {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.35em;
-    color: var(--brand-deep-teal);
-    font-weight: 600;
-    display: block;
-    margin-bottom: 1.5rem;
-  }
-
-  h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 3.5rem;
-    line-height: 1.1;
-    margin-bottom: 2rem;
-    color: var(--brand-black);
-    position: relative;
-  }
-
-  .italic { 
-    font-style: italic; 
-    font-weight: 400; 
-  }
-
-  .brand-line {
-    width: 60px;
-    height: 1px;
-    background: var(--brand-deep-teal);
-    margin-bottom: 2rem;
-  }
-
-  p {
-    font-size: 1.15rem;
-    color: var(--brand-black);
-    line-height: 1.6;
-    margin-bottom: 2.5rem;
-    font-weight: 300;
-  }
-
-  .mt-4 { margin-top: 1rem; }
-  .inline-block { display: inline-block; }
-
-  .scroll-indicator-minimal {
-    margin-top: 2rem;
-  }
-
-  .mouse-icon {
-    width: 20px;
-    height: 30px;
-    border: 1px solid var(--brand-deep-teal);
-    border-radius: 10px;
-    position: relative;
-    opacity: 0.5;
-  }
-
-  .mouse-icon::after {
-    content: '';
-    position: absolute;
-    top: 5px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 2px;
-    height: 6px;
-    background: var(--brand-deep-teal);
-    border-radius: 1px;
-    animation: mouse-scroll 1.5s infinite;
-  }
-
-  @keyframes mouse-scroll {
-    0% { top: 5px; opacity: 1; }
-    100% { top: 15px; opacity: 0; }
-  }
-
-  /* Global Markers */
-  .global-markers {
-    position: absolute;
-    bottom: 2.5rem;
-    width: 100%;
-    padding: 0 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.7rem;
-    letter-spacing: 0.3em;
-    font-weight: 600;
-    color: var(--brand-deep-teal);
-    z-index: 20;
-  }
-
+  :global(body) { overflow: hidden; width: 100vw; height: 100vh; }
+  .skip-link { position: fixed; z-index: 2000; left: 1rem; top: -4rem; padding: .8rem 1rem; color: white; background: var(--brand-deep-teal); transition: top .2s; }
+  .skip-link:focus { top: 1rem; }
+  .master-container { --active-accent: var(--brand-deep-teal); position: relative; width: 100vw; height: 100svh; min-height: 620px; overflow: hidden; background: var(--brand-cream); transition: background-color .8s ease; }
+  .master-container[data-theme="chef"] { --active-accent: var(--brand-chef); background: var(--brand-cream-deep); }
+  .viewport-pin, .scenes-stack { position: relative; width: 100%; height: 100%; }
+  .bg-elements { position: absolute; inset: 0; z-index: 0; display: grid; place-items: center; color: var(--active-accent); pointer-events: none; transition: color .7s ease; }
+  .mountain-bg { width: min(88vh, 58vw); height: min(88vh, 58vw); opacity: .06; }
+  .orbit { position: absolute; border: 1px solid currentColor; border-radius: 50%; opacity: .045; }
+  .orbit-one { width: 62vh; height: 62vh; }
+  .orbit-two { width: 82vh; height: 82vh; }
+  .scene-layer { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; visibility: hidden; opacity: 0; pointer-events: none; }
+  .scene-layer.is-active { visibility: visible; opacity: 1; pointer-events: auto; }
+  .scene-inner { position: relative; width: 100%; height: 100%; display: grid; place-items: center; padding: 0 5%; }
+  .central-canvas { position: relative; z-index: 5; width: min(36vw, 560px); height: 86vh; display: flex; justify-content: center; align-items: flex-end; }
+  .photo-halo { position: absolute; z-index: -1; width: 75%; aspect-ratio: 1; top: 23%; border-radius: 50%; background: color-mix(in srgb, var(--active-accent) 10%, transparent); transition: background .7s ease; }
+  .producer-photo-wrapper { position: relative; width: 100%; height: 91%; display: flex; justify-content: center; align-items: flex-end; overflow: hidden; }
+  .producer-photo-wrapper::after { content: ''; position: absolute; inset: auto 5% 0; height: 16%; background: linear-gradient(to top, rgba(242,235,225,.96), transparent); pointer-events: none; }
+  .producer-img { height: 100%; max-width: 100%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 18px 34px rgba(0,59,48,.15)); will-change: transform, opacity; }
+  .names-floating { position: absolute; z-index: 10; bottom: 1.8rem; left: 50%; transform: translateX(-50%); width: max-content; display: flex; align-items: center; gap: .8rem; padding: .45rem .7rem; color: var(--active-accent); background: rgba(242,235,225,.76); box-shadow: 0 4px 18px rgba(0,59,48,.06); backdrop-filter: blur(3px); font-size: .64rem; font-weight: 700; text-transform: uppercase; letter-spacing: .3em; transition: color .7s ease; }
+  .names-floating span { width: 28px; height: 1px; background: currentColor; opacity: .75; }
+  .content-wrapper { position: absolute; z-index: 10; top: 50%; transform: translateY(-50%); width: min(32vw, 460px); }
+  .pos-left { left: 7.5%; }
+  .pos-right { right: 7.5%; }
+  .text-content { position: relative; padding: 2rem 0; }
+  .bg-number { position: absolute; z-index: -1; top: -4.8rem; left: -2.2rem; color: var(--active-accent); font-family: 'Playfair Display', serif; font-size: clamp(10rem, 14vw, 15rem); font-weight: 700; line-height: 1; opacity: .09; user-select: none; transition: color .7s ease; }
+  .scene-tag { display: block; margin-bottom: 1.35rem; color: var(--active-accent); font-size: .65rem; font-weight: 600; text-transform: uppercase; letter-spacing: .2em; transition: color .7s ease; }
+  .scene-tag b { padding: .45rem .65rem; margin-right: .4rem; color: var(--brand-cream); background: var(--active-accent); font-size: .53rem; letter-spacing: .16em; transition: background .7s ease; }
+  h1 { margin: 0 0 1.7rem; color: var(--brand-black); font-family: 'Playfair Display', serif; font-size: clamp(3.3rem, 4.2vw, 5.2rem); font-weight: 700; line-height: .98; letter-spacing: -.035em; }
+  h1 :global(.italic) { color: var(--active-accent); font-weight: 400; font-style: italic; transition: color .7s ease; }
+  .brand-line { width: 58px; height: 1px; margin-bottom: 1.6rem; background: var(--active-accent); transition: background .7s ease; }
+  .text-content > p { max-width: 430px; margin: 0; color: rgba(10,10,10,.84); font-size: clamp(1rem, 1.08vw, 1.14rem); font-weight: 400; line-height: 1.65; }
+  .discover-next { display: flex; align-items: center; gap: .85rem; margin-top: 1.8rem; padding: 0; color: var(--active-accent); border: 0; background: none; font-size: .58rem; font-weight: 600; text-transform: uppercase; letter-spacing: .18em; cursor: pointer; }
+  .discover-next span { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid currentColor; border-radius: 50%; animation: discover 1.7s ease-in-out infinite; }
+  @keyframes discover { 50% { transform: translateY(5px); } }
+  .btn-primary { display: inline-flex; align-items: center; gap: 1.25rem; margin-top: 2rem; padding: .95rem 1.4rem .95rem 1.7rem; color: white; background: var(--active-accent); border-radius: 0; text-decoration: none; font-size: .62rem; letter-spacing: .16em; }
+  .btn-primary span { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.4); border-radius: 50%; font-size: .9rem; transition: transform .3s; }
+  .btn-primary:hover span { transform: rotate(45deg); }
+  .section-rail { position: absolute; z-index: 25; left: 5%; top: 50%; transform: translateY(-50%) rotate(-90deg) translateX(-50%); transform-origin: left top; display: flex; align-items: center; gap: 1rem; }
+  .section-rail button { padding: .4rem 0; color: var(--brand-deep-teal); border: 0; background: none; font-size: .58rem; font-weight: 700; text-transform: uppercase; letter-spacing: .2em; cursor: pointer; opacity: .58; transition: opacity .25s, color .7s; }
+  .section-rail button.is-current { color: var(--active-accent); opacity: 1; }
+  .section-rail button span { margin-right: .35rem; font-family: 'Playfair Display', serif; font-size: .86rem; font-weight: 700; }
+  .section-rail i { width: 35px; height: 1px; background: var(--brand-deep-teal); opacity: .25; }
+  .global-markers { position: absolute; z-index: 20; bottom: 2rem; left: 0; width: 100%; padding: 0 5%; display: grid; grid-template-columns: 1fr 180px 1fr; align-items: center; color: var(--active-accent); font-size: .68rem; font-weight: 700; letter-spacing: .22em; transition: color .7s; }
+  .progress-line { width: 180px; height: 1px; background: color-mix(in srgb, var(--active-accent) 20%, transparent); }
+  .progress-line span { display: block; width: 11.11%; height: 1px; background: var(--active-accent); transition: width .65s ease, background .7s; }
+  .scene-counter { justify-self: end; padding: .45rem .65rem; background: rgba(242,235,225,.72); font-size: .72rem; }
+  .scene-counter span { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; }
+  .scene-arrows { position: absolute; z-index: 30; right: 5%; bottom: 4.1rem; display: flex; gap: .4rem; }
+  .scene-arrows button { width: 36px; height: 36px; color: var(--active-accent); border: 1px solid color-mix(in srgb, var(--active-accent) 35%, transparent); border-radius: 50%; background: transparent; cursor: pointer; transition: color .7s, border-color .7s, background .25s; }
+  .scene-arrows button:hover { color: white; background: var(--active-accent); }
   @media (max-width: 1024px) {
-    .central-canvas { width: 80vw; height: 50vh; align-items: flex-end; }
-    .content-wrapper { 
-      position: relative; 
-      top: auto; bottom: auto; 
-      left: auto; right: auto;
-      transform: none;
-      margin-top: 2rem;
-      max-width: 90vw;
-      text-align: center;
-    }
-    .scene-inner { flex-direction: column; justify-content: flex-end; padding-bottom: 10vh; }
-    .bg-number { left: 50%; transform: translateX(-50%); top: -3rem; font-size: 10rem; }
-    .brand-line { margin: 0 auto 2rem; }
-    h2 { font-size: 2.5rem; }
+    .central-canvas { width: 56vw; height: 62vh; transform: translateY(-10vh); }
+    .content-wrapper { top: auto; bottom: 8vh; left: 50%; right: auto; transform: translateX(-50%); width: min(88vw, 570px); text-align: center; }
+    .brand-line { margin: 0 auto 1.2rem; }
+    .text-content > p { margin: 0 auto; }
+    .discover-next { margin-inline: auto; }
+    .bg-number { left: 50%; transform: translateX(-50%); top: -3.4rem; }
+    h1 { font-size: clamp(2.6rem, 6vw, 4rem); }
+    .section-rail { display: none; }
+  }
+  @media (max-width: 700px) {
+    .master-container { min-height: 580px; }
+    .central-canvas { width: 82vw; height: 54vh; transform: translateY(-13vh); opacity: .76; }
+    .content-wrapper { bottom: 8.5vh; width: 92vw; }
+    .text-content { padding: 1rem; }
+    .scene-tag { margin-bottom: .9rem; }
+    h1 { margin-bottom: 1rem; font-size: clamp(2.45rem, 11vw, 3.6rem); }
+    .brand-line { margin-bottom: 1rem; }
+    .text-content > p { max-width: 90%; font-size: .88rem; line-height: 1.5; }
+    .discover-next, .btn-primary { margin-top: 1.15rem; }
+    .names-floating { bottom: 1rem; }
+    .global-markers { bottom: 1.25rem; grid-template-columns: 1fr auto; }
+    .progress-line { display: none; }
+    .scene-arrows { display: none; }
+    .bg-number { font-size: 8rem; }
+  }
+  @media (max-height: 720px) and (min-width: 1025px) {
+    h1 { font-size: 3.35rem; }
+    .text-content > p { line-height: 1.5; }
+    .discover-next, .btn-primary { margin-top: 1.25rem; }
   }
 </style>
 
 <script>
-  import { gsap } from "gsap";
-  import { Observer } from "gsap/Observer";
+  // @ts-nocheck
+  import { gsap } from 'gsap';
+  import { Observer } from 'gsap/Observer';
 
   gsap.registerPlugin(Observer);
 
-  const scenes = document.querySelectorAll('.scene-layer');
-  const counter = document.getElementById('current-step');
+  const scenes = [...document.querySelectorAll('.scene-layer')];
+  const counter = document.querySelector('#current-step');
+  const progress = document.querySelector('#progress-fill');
+  const master = document.querySelector('.master-container');
+  const sectionButtons = [...document.querySelectorAll('[data-nav-section]')];
+  const menu = document.querySelector('.nav-links');
+  const menuToggle = document.querySelector('.menu-toggle');
   let currentIndex = 0;
   let animating = false;
 
-  // Initialize: hide everything except first scene
   gsap.set(scenes, { autoAlpha: 0 });
   gsap.set(scenes[0], { autoAlpha: 1 });
 
-  function gotoScene(index: number, direction: number) {
-    if (animating || index < 0 || index >= scenes.length) return;
+  const updateUi = (index) => {
+    const section = scenes[index].dataset.section;
+    counter.textContent = String(index + 1).padStart(2, '0');
+    progress.style.width = `${((index + 1) / scenes.length) * 100}%`;
+    master.dataset.theme = section;
+    sectionButtons.forEach((button) => button.classList.toggle('is-current', button.dataset.navSection === section));
+    document.querySelectorAll('.nav-links [data-scene-nav]').forEach((button) => button.classList.toggle('is-current', button.dataset.navSection === section));
+  };
+
+  const gotoScene = (index, direction = index > currentIndex ? 1 : -1) => {
+    if (animating || index === currentIndex || index < 0 || index >= scenes.length) return;
     animating = true;
 
     const currentScene = scenes[currentIndex];
     const nextScene = scenes[index];
-
     const currentImg = currentScene.querySelector('.producer-img');
     const currentText = currentScene.querySelector('.text-content');
-    
+    const currentName = currentScene.querySelector('.names-floating');
     const nextImg = nextScene.querySelector('.producer-img');
     const nextText = nextScene.querySelector('.text-content');
+    const nextName = nextScene.querySelector('.names-floating');
 
-    // Update counter
-    if (counter) counter.innerText = `0${index + 1}`;
+    nextScene.classList.add('is-active');
+    nextScene.setAttribute('aria-hidden', 'false');
+    updateUi(index);
 
-    const tl = gsap.timeline({
+    gsap.timeline({
       onComplete: () => {
-        gsap.set(currentScene, { className: 'scene-layer' });
-        gsap.set(nextScene, { className: 'scene-layer is-active' });
+        currentScene.classList.remove('is-active');
+        currentScene.setAttribute('aria-hidden', 'true');
+        gsap.set(currentScene, { autoAlpha: 0 });
+        gsap.set([currentImg, currentText, currentName], { clearProps: 'all' });
         currentIndex = index;
         animating = false;
       }
-    });
-
-    // Animate OUT current
-    tl.to(currentImg, { y: direction === 1 ? -30 : 30, opacity: 0, duration: 0.8, ease: "power2.inOut" }, 0);
-    tl.to(currentText, { y: direction === 1 ? -20 : 20, opacity: 0, duration: 0.6, ease: "power2.inOut" }, 0);
-    tl.set(currentScene, { autoAlpha: 0 }); // Hide
-
-    // Setup and Animate IN next
-    tl.set(nextScene, { autoAlpha: 1 });
-    tl.fromTo(nextImg, 
-      { y: direction === 1 ? 30 : -30, opacity: 0 }, 
-      { y: 0, opacity: 1, duration: 0.8, ease: "power2.out" }, 
-      0.4
-    );
-    tl.fromTo(nextText, 
-      { y: direction === 1 ? 20 : -20, opacity: 0 }, 
-      { y: 0, opacity: 1, duration: 0.8, ease: "power2.out" }, 
-      0.5
-    );
-  }
+    })
+      .to(currentText, { y: direction * -30, opacity: 0, duration: .42, ease: 'power2.in' }, 0)
+      .to(currentName, { opacity: 0, duration: .28 }, 0)
+      .to(currentImg, { x: direction * 42, scale: 1.025, opacity: 0, duration: .55, ease: 'power2.inOut' }, 0)
+      .set(nextScene, { autoAlpha: 1 }, .26)
+      .fromTo(nextImg, { x: direction * -48, scale: .975, opacity: 0 }, { x: 0, scale: 1, opacity: 1, duration: .72, ease: 'power3.out' }, .28)
+      .fromTo(nextText, { y: direction * 36, opacity: 0 }, { y: 0, opacity: 1, duration: .65, ease: 'power3.out' }, .4)
+      .fromTo(nextName, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .45 }, .55);
+  };
 
   Observer.create({
-    type: "wheel,touch,pointer",
+    target: window,
+    type: 'wheel,touch,pointer',
     wheelSpeed: -1,
-    onDown: () => !animating && gotoScene(currentIndex - 1, -1),
-    onUp: () => !animating && gotoScene(currentIndex + 1, 1),
-    tolerance: 10,
-    preventDefault: true
+    tolerance: 18,
+    preventDefault: true,
+    onUp: () => gotoScene(currentIndex + 1, 1),
+    onDown: () => gotoScene(currentIndex - 1, -1)
+  });
+
+  document.querySelectorAll('[data-scene-nav]').forEach((button) => button.addEventListener('click', () => {
+    gotoScene(Number(button.dataset.sceneNav));
+    menu?.classList.remove('is-open');
+    menuToggle?.setAttribute('aria-expanded', 'false');
+  }));
+  document.querySelectorAll('[data-next]').forEach((button) => button.addEventListener('click', () => gotoScene(Number(button.dataset.next), 1)));
+  document.querySelector('#prev-scene')?.addEventListener('click', () => gotoScene(currentIndex - 1, -1));
+  document.querySelector('#next-scene')?.addEventListener('click', () => gotoScene(currentIndex + 1, 1));
+  window.addEventListener('keydown', (event) => {
+    if (['ArrowDown', 'ArrowRight', 'PageDown'].includes(event.key)) gotoScene(currentIndex + 1, 1);
+    if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(event.key)) gotoScene(currentIndex - 1, -1);
   });
 </script>

@@ -1,69 +1,20 @@
 :root {
-  /* Brand Colors from NB Logo */
   --brand-deep-teal: #003b30;
   --brand-black: #0a0a0a;
   --brand-cream: #f2ebe1;
+  --brand-cream-deep: #ece2d5;
+  --brand-chef: #744638;
   --brand-gradient: linear-gradient(135deg, #003b30 0%, #0a0a0a 100%);
-  
-  /* UI Colors */
   --bg-primary: var(--brand-cream);
   --text-primary: var(--brand-black);
-  --text-secondary: rgba(10, 10, 10, 0.7);
-  --accent-color: #003b30;
-  
-  --glass-bg: rgba(242, 235, 225, 0.8);
-  --glass-border: rgba(0, 59, 48, 0.1);
+  --text-secondary: rgba(10,10,10,.7);
 }
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: 'Inter', -apple-system, sans-serif;
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  line-height: 1.6;
-  overflow-x: hidden;
-}
-
-h1, h2, h3 {
-  font-family: 'Playfair Display', serif;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--brand-deep-teal);
-}
-
-.brand-gradient-text {
-  background: var(--brand-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Base Utility for Scroll Sections */
-.scroll-container {
-  height: 100vh;
-  width: 100%;
-}
-
-.btn-primary {
-  padding: 1rem 2.5rem;
-  background-color: var(--brand-deep-teal);
-  color: white;
-  border: none;
-  font-family: 'Inter', sans-serif;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  border-radius: 2px;
-}
-
-.btn-primary:hover {
-  background-color: var(--brand-black);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(0, 59, 48, 0.1);
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; }
+body { color: var(--text-primary); background: var(--bg-primary); font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+button, a { font: inherit; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--brand-deep-teal); outline-offset: 4px; }
+::selection { color: white; background: var(--brand-deep-teal); }
+.btn-primary { padding: 1rem 2rem; color: white; background: var(--brand-deep-teal); border: none; font-family: 'Inter', sans-serif; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; cursor: pointer; transition: transform .3s, box-shadow .3s, background .3s; }
+.btn-primary:hover { background: var(--brand-black); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,59,48,.15); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
