@@ -9,6 +9,7 @@
     <ul class="nav-links">
       <li><button type="button" class="is-current" data-scene-nav="0" data-nav-section="productora">Productora</button></li>
       <li><button type="button" data-scene-nav="6" data-nav-section="chef">El Chef</button></li>
+      <li><a class="nav-invite" href="https://nbinvitaciones.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Creá tu propia invitación en simples pasos, gratis">Creá tu invitación <span aria-hidden="true">↗</span></a></li>
       <li><a href="https://wa.me/5492645898742?text=Hola%20NB%2C%20quiero%20consultar%20por%20un%20evento." target="_blank" rel="noopener noreferrer" aria-label="Contactar a NB por WhatsApp">Contratar <span aria-hidden="true">↗</span></a></li>
     </ul>
     <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
@@ -27,6 +28,8 @@
   .nav-links a { display: flex; align-items: center; gap: .8rem; padding: .8rem 1rem; color: white; background: var(--brand-deep-teal); }
   .nav-links a span { font-size: .9rem; transition: transform .3s; }
   .nav-links a:hover span { transform: rotate(45deg); }
+  .nav-links a.nav-invite { color: var(--brand-deep-teal); border: 1px solid color-mix(in srgb, var(--brand-deep-teal) 40%, transparent); background: transparent; }
+  .nav-links a.nav-invite:hover { color: white; background: var(--brand-deep-teal); }
   .menu-toggle { display: none; width: 42px; height: 42px; border: 0; background: none; }
   .menu-toggle span { display: block; width: 23px; height: 1px; margin: 6px auto; background: var(--brand-deep-teal); }
   @media (max-width: 700px) {
