@@ -23,7 +23,8 @@ const scenes = [
     image: image1,
     alt: "Fausto y Paula, fundadores de NB Productora",
     subject: "Fausto & Paula",
-    pos: "pos-left"
+    pos: "pos-left",
+    promo: true
   },
   {
     id: "esencia",
@@ -67,7 +68,8 @@ const scenes = [
     image: image5,
     alt: "Evento corporativo producido por NB",
     subject: "Experiencias de marca",
-    pos: "pos-left"
+    pos: "pos-left",
+    promo: true
   },
   {
     id: "produccion",
@@ -112,7 +114,8 @@ const scenes = [
     alt: "El equipo de NB listo para crear un nuevo evento",
     subject: "San Juan · Argentina",
     pos: "pos-left",
-    cta: true
+    cta: true,
+    promo: true
   }
 ];
 ---
@@ -167,6 +170,13 @@ const scenes = [
                   <h1 set:html={scene.title}></h1>
                   <div class="brand-line"></div>
                   <p>{scene.desc}</p>
+                  {scene.promo && (
+                    <a href="https://nbinvitaciones.netlify.app/" target="_blank" rel="noopener noreferrer" class="promo-card" aria-label="Creá tu propia invitación en simples pasos, gratis">
+                      <span class="promo-badge">Gratis</span>
+                      <span class="promo-text"><strong>Creá tu propia invitación</strong> en simples pasos, gratis acá</span>
+                      <span class="promo-arrow" aria-hidden="true">↗</span>
+                    </a>
+                  )}
                   {scene.cta ? (
                     <a href="https://wa.me/5492645898742?text=Hola%20NB%2C%20quiero%20consultar%20por%20un%20evento." target="_blank" rel="noopener noreferrer" class="btn-primary" aria-label="Contanos tu idea por WhatsApp">Contanos tu idea <span aria-hidden="true">↗</span></a>
                   ) : (
@@ -186,6 +196,11 @@ const scenes = [
                 <span class="scene-tag"><b>Contacto</b> / Tu próximo evento</span>
                 <h1>Ahora queremos<br/><span class="italic">escucharte</span></h1>
                 <p>Respondé estas preguntas y el equipo de NB se pondrá en contacto para empezar a darle forma a tu evento.</p>
+                <a href="https://nbinvitaciones.netlify.app/" target="_blank" rel="noopener noreferrer" class="promo-card promo-card-form" aria-label="Creá tu propia invitación en simples pasos, gratis">
+                  <span class="promo-badge">Gratis</span>
+                  <span class="promo-text"><strong>Creá tu propia invitación</strong> en simples pasos, gratis acá</span>
+                  <span class="promo-arrow" aria-hidden="true">↗</span>
+                </a>
                 <div class="form-contact-note">Las respuestas llegan directamente al correo de NB.</div>
               </div>
 
@@ -296,6 +311,13 @@ const scenes = [
   .btn-primary { display: inline-flex; align-items: center; gap: 1.25rem; margin-top: 2rem; padding: .95rem 1.4rem .95rem 1.7rem; color: white; background: var(--active-accent); border-radius: 0; text-decoration: none; font-size: .62rem; letter-spacing: .16em; }
   .btn-primary span { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.4); border-radius: 50%; font-size: .9rem; transition: transform .3s; }
   .btn-primary:hover span { transform: rotate(45deg); }
+  .promo-card { display: flex; align-items: center; gap: .7rem; width: fit-content; max-width: 430px; margin-top: 1.1rem; padding: .6rem .75rem .6rem .6rem; color: var(--brand-black); background: rgba(255,255,255,.58); border: 1px dashed color-mix(in srgb, var(--active-accent) 45%, transparent); text-decoration: none; transition: background .25s, border-color .25s, transform .25s; }
+  .promo-card:hover { background: white; border-style: solid; transform: translateY(-2px); }
+  .promo-badge { flex: 0 0 auto; padding: .28rem .45rem; color: var(--brand-cream); background: var(--active-accent); font-size: .5rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; }
+  .promo-text { font-size: .72rem; line-height: 1.35; }
+  .promo-text strong { font-weight: 600; }
+  .promo-arrow { margin-left: auto; color: var(--active-accent); font-size: .95rem; }
+  .promo-card-form { margin: 1.3rem 0 0; max-width: 360px; background: rgba(255,255,255,.45); }
   .section-rail { position: absolute; z-index: 25; left: 5%; top: 50%; transform: translateY(-50%) rotate(-90deg) translateX(-50%); transform-origin: left top; display: flex; align-items: center; gap: 1rem; }
   .section-rail button { padding: .4rem 0; color: var(--brand-deep-teal); border: 0; background: none; font-size: .58rem; font-weight: 700; text-transform: uppercase; letter-spacing: .2em; cursor: pointer; opacity: .58; transition: opacity .25s, color .7s; }
   .section-rail button.is-current { color: var(--active-accent); opacity: 1; }
@@ -363,6 +385,9 @@ const scenes = [
     .discover-next { font-size: .5rem; letter-spacing: .13em; }
     .discover-next span { width: 30px; height: 30px; }
     .btn-primary { padding: .7rem .8rem .7rem 1rem; font-size: .53rem; }
+    .promo-card { margin-top: .65rem; padding: .45rem .55rem .45rem .45rem; gap: .5rem; }
+    .promo-text { font-size: .62rem; }
+    .promo-badge { font-size: .44rem; }
     .global-markers { bottom: .72rem; padding-inline: 1rem; grid-template-columns: 1fr auto; font-size: .53rem; }
     .brand-id { letter-spacing: .15em; }
     .scene-counter { padding: .28rem .42rem; font-size: .58rem; }
